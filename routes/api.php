@@ -5,6 +5,9 @@ use App\Http\Controllers\Api\V1\AuditLogController;
 use App\Http\Controllers\Api\V1\CatalogItemController;
 use App\Http\Controllers\Api\V1\ClientOrganizationController;
 use App\Http\Controllers\Api\V1\DashboardController;
+use App\Http\Controllers\Api\V1\HeaderTemplateController;
+use App\Http\Controllers\Api\V1\MasterDocumentController;
+use App\Http\Controllers\Api\V1\MasterFolderController;
 use App\Http\Controllers\Api\V1\PermissionController;
 use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\SystemSettingsController;
@@ -83,5 +86,38 @@ Route::prefix('v1')->group(function () {
         Route::post('/catalogs', [CatalogItemController::class, 'store']);
         Route::put('/catalogs/{catalog}', [CatalogItemController::class, 'update']);
         Route::delete('/catalogs/{catalog}', [CatalogItemController::class, 'destroy']);
+
+        // Master Document Library (Folders, Header Templates, Documents & PDF Spike)
+        Route::prefix('master-library')->group(function () {
+            Route::get('/header-templates', [HeaderTemplateController::class, 'index']);
+            Route::post('/header-templates', [HeaderTemplateController::class, 'store']);
+            Route::put('/header-templates/{headerTemplate}', [HeaderTemplateController::class, 'update']);
+            Route::delete('/header-templates/{headerTemplate}', [HeaderTemplateController::class, 'destroy']);
+
+            Route::get('/folders', [MasterFolderController::class, 'index']);
+            Route::post('/folders', [MasterFolderController::class, 'store']);
+            Route::post('/folders/reorder', [MasterFolderController::class, 'reorder']);
+            Route::put('/folders/{folder}', [MasterFolderController::class, 'update']);
+            Route::post('/folders/{folder}/duplicate', [MasterFolderController::class, 'duplicate']);
+            Route::post('/folders/{folder}/archive', [MasterFolderController::class, 'archive']);
+            Route::post('/folders/{folder}/restore', [MasterFolderController::class, 'restore']);
+            Route::delete('/folders/{folder}', [MasterFolderController::class, 'destroy']);
+
+            Route::get('/documents', [MasterDocumentController::class, 'index']);
+            Route::post('/documents', [MasterDocumentController::class, 'store']);
+            Route::post('/documents/import', [MasterDocumentController::class, 'import']);
+            Route::post('/documents/reorder', [MasterDocumentController::class, 'reorder']);
+            Route::post('/documents/bulk', [MasterDocumentController::class, 'bulk']);
+            Route::get('/documents/{document}', [MasterDocumentController::class, 'show']);
+            Route::put('/documents/{document}', [MasterDocumentController::class, 'update']);
+            Route::post('/documents/{document}/publish', [MasterDocumentController::class, 'publish']);
+            Route::post('/documents/{document}/versions/{version}/reject', [MasterDocumentController::class, 'rejectSuggestion']);
+            Route::post('/documents/{document}/versions/{version}/restore', [MasterDocumentController::class, 'restoreVersion']);
+            Route::post('/documents/{document}/replace-placeholders', [MasterDocumentController::class, 'replacePlaceholders']);
+            Route::post('/documents/{document}/duplicate', [MasterDocumentController::class, 'duplicate']);
+            Route::post('/documents/{document}/archive', [MasterDocumentController::class, 'archive']);
+            Route::post('/documents/{document}/restore', [MasterDocumentController::class, 'restore']);
+            Route::get('/documents/{document}/pdf', [MasterDocumentController::class, 'pdf']);
+        });
     });
 });
