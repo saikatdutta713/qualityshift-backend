@@ -59,7 +59,7 @@ class MasterLibraryTest extends TestCase
     public function test_three_document_layout_and_locked_pdf_spike(): void
     {
         $docs = MasterDocument::all();
-        $this->assertCount(3, $docs);
+        $this->assertCount(10, $docs);
 
         $clientOrg = ClientOrganization::where('code', 'SWME-01')->first();
 
